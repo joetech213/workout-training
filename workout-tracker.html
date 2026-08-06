@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>GOJO × CID — 32 Day Jacked Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #4a9eff;
+  --purple: #7b2ff7;
+  --gold: #ffd700;
+  --red: #ff3d5a;
+  --green: #00e676;
+  --bg: #07070f;
+  --card: #10101d;
+  --card2: #16162a;
+  --text: #e8e8f0;
+  --dim: #6a6a8a;
+  --grad: linear-gradient(135deg, #4a9eff, #7b2ff7, #ff3d5a);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Rajdhani',sans-serif; background:var(--bg); color:var(--text);
+  min-height:100vh; overflow-x:hidden;
+}
+.bg-orbs { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.bg-orbs i { position:absolute; border-radius:50%; filter:blur(100px); opacity:0.1; animation:drift 25s infinite ease-in-out; }
+.bg-orbs i:nth-child(1) { width:500px; height:500px; background:var(--blue); top:-150px; left:-150px; }
+.bg-orbs i:nth-child(2) { width:400px; height:400px; background:var(--purple); top:40%; right:-100px; animation-delay:-8s; }
+.bg-orbs i:nth-child(3) { width:350px; height:350px; background:var(--gold); bottom:-100px; left:25%; animation-delay:-16s; }
+@keyframes drift {
+  0%,100%{ transform:translate(0,0) scale(1); }
+  33%{ transform:translate(60px,-40px) scale(1.1); }
+  66%{ transform:translate(-40px,60px) scale(0.9); }
+}
+.wrap { position:relative; z-index:1; max-width:860px; margin:0 auto; padding:16px 12px 80px; }
+
+/* HERO */
+.hero {
+  text-align:center; padding:36px 16px 28px; position:relative;
+  background: linear-gradient(180deg, rgba(74,158,255,0.06) 0%, transparent 100%);
+  border-radius:0 0 24px 24px; margin:-16px -12px 24px; padding:40px 16px 32px;
+}
+.hero::after {
+  content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+  width:180px; height:2px; background:var(--grad); border-radius:2px;
+}
+.hero-kanji {
+  font-family:'Noto Sans JP',sans-serif; font-size:13px; color:var(--blue);
+  letter-spacing:10px; margin-bottom:10px; opacity:0.6;
+}
+.hero h1 {
+  font-family:'Orbitron',sans-serif; font-size:clamp(32px,7vw,56px); font-weight:900;
+  background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  line-height:1.05; margin-bottom:6px;
+}
+.hero .sub { font-size:14px; color:var(--dim); letter-spacing:4px; text-transform:uppercase; }
+
+/* PROFILE CARD */
+.profile-card {
+  display:flex; align-items:center; gap:16px; padding:18px;
+  background:var(--card); border-radius:18px;
+  border:1px solid rgba(74,158,255,0.12); margin:24px 0;
+  position:relative; overflow:hidden;
+}
+.profile-card::before {
+  content:''; position:absolute; top:0; right:0; width:200px; height:200px;
+  background:radial-gradient(circle, rgba(123,47,247,0.08), transparent 70%);
+  pointer-events:none;
+}
+.pf-pic {
+  width:80px; height:80px; border-radius:50%; flex-shrink:0;
+  border:3px solid var(--blue); overflow:hidden; position:relative;
+}
+.pf-pic img { width:100%; height:100%; object-fit:cover; }
+.pf-info { flex:1; min-width:0; }
+.pf-info h2 { font-family:'Orbitron',sans-serif; font-size:15px; color:var(--gold); margin-bottom:2px; }
+.pf-info p { color:var(--dim); font-size:13px; }
+.pf-stats { display:flex; gap:10px; }
+.stat {
+  text-align:center; padding:8px 12px; background:rgba(74,158,255,0.06);
+  border-radius:10px; border:1px solid rgba(74,158,255,0.1);
+}
+.stat .n { font-family:'Orbitron',sans-serif; font-size:20px; font-weight:700; color:var(--blue); }
+.stat .l { font-size:10px; color:var(--dim); text-transform:uppercase; letter-spacing:1px; }
+
+/* PROGRESS */
+.progress-card {
+  margin:20px 0; padding:18px; background:var(--card); border-radius:18px;
+  border:1px solid rgba(74,158,255,0.12);
+}
+.prog-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.prog-head h3 { font-family:'Orbitron',sans-serif; font-size:13px; color:var(--gold); }
+.prog-head span { font-size:22px; font-weight:700; color:var(--blue); }
+.prog-track { width:100%; height:10px; background:rgba(255,255,255,0.05); border-radius:5px; overflow:hidden; }
+.prog-fill { height:100%; background:var(--grad); border-radius:5px; transition:width 0.6s ease; width:0%; }
+.prog-labels { display:flex; justify-content:space-between; margin-top:5px; font-size:11px; color:var(--dim); }
+
+/* WEEK */
+.week { margin:20px 0; border-radius:16px; overflow:hidden; }
+.week-tab {
+  display:flex; align-items:center; gap:10px; padding:14px 16px;
+  background:var(--card); border:1px solid rgba(74,158,255,0.12);
+  cursor:pointer; user-select:none; transition:background 0.3s;
+  border-radius:16px; margin-bottom:2px;
+}
+.week-tab:hover { background:var(--card2); }
+.week-tab .wi { font-size:22px; }
+.week-tab h3 { font-family:'Orbitron',sans-serif; font-size:12px; flex:1; }
+.week-tab .wt { font-size:16px; color:var(--blue); transition:transform 0.3s; }
+.week-tab.open .wt { transform:rotate(180deg); }
+.week-body {
+  border:1px solid rgba(74,158,255,0.12); border-top:none; border-radius:0 0 16px 16px;
+  max-height:0; overflow:hidden; transition:max-height 0.5s ease;
+}
+.week-body.open { max-height:50000px; }
+
+/* DAY */
+.day {
+  padding:14px 16px; border-bottom:1px solid rgba(255,255,255,0.03);
+  transition:background 0.3s;
+}
+.day:last-child { border-bottom:none; }
+.day:hover { background:rgba(74,158,255,0.02); }
+.day.is-done { background:rgba(0,230,118,0.03); }
+.day-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+
+.cb {
+  width:26px; height:26px; border-radius:7px; border:2px solid var(--blue);
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  transition:all 0.3s; flex-shrink:0; background:transparent;
+}
+.cb.checked { background:var(--green); border-color:var(--green); }
+.cb i { font-size:14px; opacity:0; transition:opacity 0.3s; }
+.cb.checked i { opacity:1; }
+
+.di { flex:1; min-width:0; }
+.di .dn { font-family:'Orbitron',sans-serif; font-size:12px; font-weight:700; color:var(--blue); }
+.di .dc { font-size:11px; color:var(--purple); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.di .dd { font-size:11px; color:var(--dim); }
+
+.badge {
+  padding:2px 8px; border-radius:20px; font-size:10px; font-weight:600;
+  text-transform:uppercase; letter-spacing:1px; flex-shrink:0;
+}
+.badge.pending { background:rgba(255,255,255,0.05); color:var(--dim); }
+.badge.done { background:rgba(0,230,118,0.12); color:var(--green); }
+
+/* EXERCISES */
+.ex-list { padding-left:36px; }
+.ex {
+  display:flex; align-items:center; gap:8px; padding:4px 0;
+  font-size:13px; color:var(--dim); transition:all 0.3s;
+}
+.ex-c {
+  width:17px; height:17px; border-radius:4px;
+  border:1.5px solid rgba(255,255,255,0.12); cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; transition:all 0.3s; font-size:10px;
+}
+.ex-c.checked { background:var(--blue); border-color:var(--blue); }
+.ex.done { opacity:0.35; text-decoration:line-through; }
+.ex-n { flex:1; }
+.ex-s { font-family:'Orbitron',sans-serif; font-size:10px; color:var(--gold); white-space:nowrap; }
+
+/* NUTRITION */
+.nutrition {
+  margin:24px 0; padding:20px 18px; background:var(--card); border-radius:18px;
+  border:1px solid rgba(255,215,0,0.15);
+}
+.nutrition h3 {
+  font-family:'Orbitron',sans-serif; font-size:15px; color:var(--gold);
+  margin-bottom:14px; display:flex; align-items:center; gap:8px;
+}
+.macro-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:8px; }
+.macro {
+  text-align:center; padding:12px 6px; background:rgba(74,158,255,0.05);
+  border-radius:10px; border:1px solid rgba(74,158,255,0.1);
+}
+.macro .mi { font-size:20px; margin-bottom:3px; }
+.macro .mv { font-family:'Orbitron',sans-serif; font-size:14px; font-weight:700; color:var(--blue); }
+.macro .ml { font-size:10px; color:var(--dim); text-transform:uppercase; }
+
+.meal-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; margin-top:16px; }
+.meal {
+  padding:12px; background:rgba(255,255,255,0.02); border-radius:10px;
+  border:1px solid rgba(255,255,255,0.05);
+}
+.meal .mt { font-family:'Orbitron',sans-serif; font-size:10px; color:var(--blue); margin-bottom:2px; }
+.meal .mn { font-size:12px; font-weight:600; color:var(--gold); margin-bottom:4px; }
+.meal .mf { font-size:12px; color:var(--dim); line-height:1.5; }
+
+.supp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin-top:16px; }
+.supp {
+  padding:10px; background:rgba(123,47,247,0.06); border-radius:10px;
+  border:1px solid rgba(123,47,247,0.12); display:flex; align-items:center; gap:8px;
+}
+.supp .si { font-size:18px; }
+.supp .sn { font-size:12px; font-weight:600; }
+.supp .sw { font-size:10px; color:var(--dim); }
+
+/* QUOTE */
+.quote {
+  text-align:center; padding:28px 18px; margin:24px 0;
+  background:var(--card); border-radius:18px;
+  border:1px solid rgba(255,215,0,0.12); position:relative; overflow:hidden;
+}
+.quote::before {
+  content:'"'; position:absolute; top:-20px; left:16px;
+  font-size:100px; font-family:'Orbitron',sans-serif; color:rgba(74,158,255,0.06);
+}
+.quote blockquote { font-size:16px; font-weight:600; color:var(--gold); font-style:italic; margin-bottom:6px; }
+.quote .qa { font-size:12px; color:var(--dim); }
+
+/* RESET */
+.reset { text-align:center; margin:24px 0; }
+.reset button {
+  padding:8px 24px; background:transparent; border:1px solid var(--red); color:var(--red);
+  border-radius:8px; font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:600;
+  cursor:pointer; transition:all 0.3s;
+}
+.reset button:hover { background:var(--red); color:#fff; }
+
+/* FOOTER */
+.footer { text-align:center; padding:18px; font-size:11px; color:var(--dim); opacity:0.4; }
+.infinity { display:inline-block; font-size:24px; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--purple); border-radius:3px; }
+
+/* RESPONSIVE */
+@media(max-width:600px) {
+  .wrap { padding:8px 6px 50px; }
+  .hero { margin:-8px -6px 20px; padding:30px 10px 24px; }
+  .profile-card { flex-direction:column; text-align:center; }
+  .pf-stats { justify-content:center; }
+  .ex-list { padding-left:12px; }
+  .meal-grid { grid-template-columns:1fr; }
+  .macro-grid { grid-template-columns:repeat(2,1fr); }
+  .supp-grid { grid-template-columns:1fr; }
+  .week-tab h3 { font-size:10px; }
+}
+
+/* ANIM */
+.fi { animation:fi 0.4s ease forwards; opacity:0; }
+@keyframes fi { from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:translateY(0); } }
+</style>
+</head>
+<body>
+
+<div class="bg-orbs"><i></i><i></i><i></i></div>
+
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-kanji">無 限 の 境 界</div>
+  <h1>GOJO × CID</h1>
+  <div class="sub">32-Day Jacked Transformation</div>
+</div>
+
+<!-- PROFILE -->
+<div class="profile-card">
+  <div class="pf-pic">
+    <img src="WIN_20260806_06_30_28_Pro.jpg" alt="You" />
+  </div>
+  <div class="pf-info">
+    <h2>⚡ TRANSFORMATION TRACKER</h2>
+    <p>Aug 6 → Sept 7, 2026</p>
+  </div>
+  <div class="pf-stats">
+    <div class="stat"><div class="n" id="dDone">0</div><div class="l">Done</div></div>
+    <div class="stat"><div class="n" id="dLeft">32</div><div class="l">Left</div></div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-card">
+  <div class="prog-head">
+    <h3>🔥 OVERALL PROGRESS</h3>
+    <span id="pPct">0%</span>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="pFill"></div></div>
+  <div class="prog-labels"><span>Aug 6</span><span>Sept 7 🏆</span></div>
+</div>
+
+<!-- PLAN -->
+<div id="plan"></div>
+
+<!-- NUTRITION -->
+<div class="nutrition">
+  <h3>🍗 NUTRITION PLAN</h3>
+  <div class="macro-grid">
+    <div class="macro"><div class="mi">🔥</div><div class="mv">BW×35</div><div class="ml">Calories</div></div>
+    <div class="macro"><div class="mi">🥩</div><div class="mv">2.2g/kg</div><div class="ml">Protein</div></div>
+    <div class="macro"><div class="mi">🍚</div><div class="mv">3-4g/kg</div><div class="ml">Carbs</div></div>
+    <div class="macro"><div class="mi">🥑</div><div class="mv">0.8-1g</div><div class="ml">Fats/kg</div></div>
+    <div class="macro"><div class="mi">💧</div><div class="mv">3-4L</div><div class="ml">Water</div></div>
+  </div>
+  <div class="meal-grid">
+    <div class="meal"><div class="mt">6:00 AM</div><div class="mn">⚡ Pre-Workout</div><div class="mf">4 egg whites + 2 whole eggs<br>1 cup oats with banana<br>Black coffee (no sugar)</div></div>
+    <div class="meal"><div class="mt">9:00 AM</div><div class="mn">💪 Post-Workout</div><div class="mf">Protein shake (2 scoops whey)<br>1 cup rice<br>200g chicken breast</div></div>
+    <div class="meal"><div class="mt">12:30 PM</div><div class="mn">🍱 Lunch</div><div class="mf">250g lean meat<br>1.5 cups rice or sweet potato<br>Large salad + olive oil</div></div>
+    <div class="meal"><div class="mt">3:30 PM</div><div class="mn">🥜 Snack</div><div class="mf">Greek yogurt + nuts<br>OR protein bar<br>OR cottage cheese + fruit</div></div>
+    <div class="meal"><div class="mt">6:30 PM</div><div class="mn">🐟 Dinner</div><div class="mf">250g fish or lean meat<br>1 cup rice or quinoa<br>Steamed vegetables</div></div>
+    <div class="meal"><div class="mt">9:00 PM</div><div class="mn">🌙 Before Bed</div><div class="mf">Casein protein shake<br>OR cottage cheese<br>Small handful of almonds</div></div>
+  </div>
+  <h3 style="margin-top:20px;">💊 SUPPLEMENTS</h3>
+  <div class="supp-grid">
+    <div class="supp"><span class="si">🥛</span><div><div class="sn">Whey Protein</div><div class="sw">Post-workout</div></div></div>
+    <div class="supp"><span class="si">⚡</span><div><div class="sn">Creatine 5g</div><div class="sw">Daily</div></div></div>
+    <div class="supp"><span class="si">🔥</span><div><div class="sn">Pre-Workout</div><div class="sw">30 min before</div></div></div>
+    <div class="supp"><span class="si">💊</span><div><div class="sn">Multivitamin</div><div class="sw">Morning</div></div></div>
+    <div class="supp"><span class="si">🐟</span><div><div class="sn">Fish Oil 2g</div><div class="sw">With meals</div></div></div>
+    <div class="supp"><span class="si">💉</span><div><div class="sn">BCAAs</div><div class="sw">During workout</div></div></div>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<div class="quote">
+  <blockquote>"Hard work beats talent when talent doesn't work hard."</blockquote>
+  <div class="qa">— On September 7, you won't recognize yourself.</div>
+</div>
+
+<!-- RESET -->
+<div class="reset"><button onclick="resetAll()">🔄 RESET ALL PROGRESS</button></div>
+
+<div class="footer">
+  GOJO × CID TRANSFORMATION PLAN<br>
+  <span class="infinity">∞</span> Domain Expansion: Jacked Mode
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+const SK='gojo_cid_v2';
+function load(){ try{ const s=localStorage.getItem(SK); return s?JSON.parse(s):{}; } catch{ return {}; } }
+function save(s){ try{ localStorage.setItem(SK,JSON.stringify(s)); } catch{} }
+let st=load();const P={weeks:[
+{n:"WEEK 1 — FOUNDATION BURN",i:"🔥",d:[
+{n:"MON",day:"Aug 6",c:"Gojo's Infinity Push",ex:[
+{n:"Barbell Bench Press",s:"4×8-10"},{n:"Incline Dumbbell Press",s:"4×10-12"},{n:"Overhead Shoulder Press",s:"4×10"},
+{n:"Lateral Raises",s:"4×15"},{n:"Tricep Dips",s:"3×12-15"},{n:"Cable Tricep Pushdowns",s:"3×15"},
+{n:"FINISHER: Push-ups to failure",s:"3 sets"}]},
+{n:"TUE",day:"Aug 7",c:"Cid's Shadow Pull",ex:[
+{n:"Pull-Ups (or Lat Pulldown)",s:"4×8-10"},{n:"Barbell Rows",s:"4×10"},{n:"Face Pulls",s:"4×15"},
+{n:"Dumbbell Bicep Curls",s:"4×12"},{n:"Hammer Curls",s:"3×12"},{n:"Reverse Flyes",s:"3×15"},
+{n:"FINISHER: Chin-ups to failure",s:"3 sets"}]},
+{n:"WED",day:"Aug 8",c:"Domain Expansion: Lower Body",ex:[
+{n:"Barbell Squats",s:"4×8-10"},{n:"Romanian Deadlifts",s:"4×10"},{n:"Walking Lunges",s:"3×12 ea"},
+{n:"Leg Press",s:"3×12"},{n:"Calf Raises",s:"5×20"},{n:"Hanging Leg Raises",s:"4×15"},
+{n:"Cable Crunches",s:"4×20"},{n:"Plank",s:"3×60s"}]},
+{n:"THU",day:"Aug 9",c:"Blue Technique (Push #2)",ex:[
+{n:"Barbell Bench Press (+2.5kg)",s:"4×8-10"},{n:"Incline DB Press (+2.5kg)",s:"4×10-12"},
+{n:"Overhead Shoulder Press (+2.5kg)",s:"4×10"},{n:"Lateral Raises",s:"4×15"},
+{n:"Tricep Dips",s:"3×12-15"},{n:"Cable Tricep Pushdowns",s:"3×15"},
+{n:"FINISHER: Push-ups to failure",s:"3 sets"}]},
+{n:"FRI",day:"Aug 10",c:"Purple Technique (Pull #2)",ex:[
+{n:"Pull-Ups (+2.5kg)",s:"4×8-10"},{n:"Barbell Rows (+2.5kg)",s:"4×10"},{n:"Face Pulls",s:"4×15"},
+{n:"Dumbbell Bicep Curls",s:"4×12"},{n:"Hammer Curls",s:"3×12"},{n:"Reverse Flyes",s:"3×15"},
+{n:"FINISHER: Chin-ups to failure",s:"3 sets"}]},
+{n:"SAT",day:"Aug 11",c:"Crimson Corridor (Legs + Finisher)",ex:[
+{n:"Barbell Squats",s:"4×8-10"},{n:"Romanian Deadlifts",s:"4×10"},{n:"Walking Lunges",s:"3×12 ea"},
+{n:"Leg Press",s:"3×12"},{n:"Calf Raises",s:"5×20"},{n:"Hanging Leg Raises",s:"4×15"},
+{n:"Burpees",s:"3×15"},{n:"Mountain Climbers",s:"3×30s"},{n:"Jump Squats",s:"3×15"},{n:"Russian Twists",s:"3×20"}]},
+{n:"SUN",day:"Aug 12",c:"Meditation Day (Active Recovery)",ex:[
+{n:"30 min light jog or brisk walk",s:""},{n:"20 min full body stretching",s:""},{n:"Foam roll shoulders, back, legs",s:""}]}
+]},
+{n:"WEEK 2 — VOLUME SPIKE",i:"💥",d:[
+{n:"MON",day:"Aug 13",c:"Infinity Push #3",ex:[
+{n:"Barbell Bench Press (5 sets!)",s:"5×8-10"},{n:"Incline DB Press (5 sets!)",s:"5×10-12"},
+{n:"Overhead Shoulder Press",s:"4×10"},{n:"Lateral Raises",s:"4×15"},
+{n:"Pec Deck Flyes (NEW)",s:"4×15"},{n:"Arnold Press (NEW)",s:"3×12"},
+{n:"Tricep Dips",s:"3×12-15"},{n:"Cable Tricep Pushdowns",s:"3×15"},
+{n:"FINISHER: Push-ups to failure",s:"3 sets"}]},
+{n:"TUE",day:"Aug 14",c:"Shadow Pull #3",ex:[
+{n:"Pull-Ups (5 sets!)",s:"5×8-10"},{n:"Barbell Rows (5 sets!)",s:"5×10"},
+{n:"Face Pulls",s:"4×15"},{n:"Cable Rows (NEW)",s:"4×12"},
+{n:"DB Bicep Curls",s:"4×12"},{n:"Hammer Curls",s:"3×12"},
+{n:"Concentration Curls (NEW)",s:"3×12 ea"},{n:"Reverse Flyes",s:"3×15"},
+{n:"FINISHER: Chin-ups to failure",s:"3 sets"}]},
+{n:"WED",day:"Aug 15",c:"Domain Expansion: Legs #3",ex:[
+{n:"Barbell Squats (5 sets!)",s:"5×8-10"},{n:"Romanian Deadlifts (5 sets!)",s:"5×10"},
+{n:"Walking Lunges",s:"3×12 ea"},{n:"Leg Press",s:"3×12"},
+{n:"Bulgarian Split Squats (NEW)",s:"3×10 ea"},{n:"Calf Raises",s:"5×20"},
+{n:"Hanging Leg Raises",s:"4×15"},{n:"Bicycle Crunches (NEW)",s:"4×20"},{n:"Plank",s:"3×60s"}]},
+{n:"THU",day:"Aug 16",c:"Blue Technique #4",ex:[
+{n:"Barbell Bench Press",s:"5×8-10"},{n:"Incline DB Press",s:"5×10-12"},
+{n:"Overhead Shoulder Press",s:"4×10"},{n:"Lateral Raises",s:"4×15"},
+{n:"Pec Deck Flyes",s:"4×15"},{n:"Arnold Press",s:"3×12"},
+{n:"Tricep Dips",s:"3×12-15"},{n:"Cable Tricep Pushdowns",s:"3×15"},
+{n:"FINISHER: Push-ups to failure",s:"3 sets"}]},
+{n:"FRI",day:"Aug 17",c:"Purple Technique #4",ex:[
+{n:"Pull-Ups",s:"5×8-10"},{n:"Barbell Rows",s:"5×10"},{n:"Face Pulls",s:"4×15"},
+{n:"Cable Rows",s:"4×12"},{n:"DB Bicep Curls",s:"4×12"},{n:"Hammer Curls",s:"3×12"},
+{n:"Concentration Curls",s:"3×12 ea"},{n:"Reverse Flyes",s:"3×15"},
+{n:"FINISHER: Chin-ups to failure",s:"3 sets"}]},
+{n:"SAT",day:"Aug 18",c:"Crimson Corridor #2",ex:[
+{n:"Barbell Squats",s:"4×8-10"},{n:"Romanian Deadlifts",s:"4×10"},{n:"Walking Lunges",s:"3×12 ea"},
+{n:"Leg Press",s:"3×12"},{n:"Bulgarian Split Squats",s:"3×10 ea"},{n:"Calf Raises",s:"5×20"},
+{n:"Hanging Leg Raises",s:"4×15"},{n:"Burpees",s:"4×20"},{n:"Sprint Intervals",s:"8×30s"},{n:"Russian Twists",s:"3×20"}]},
+{n:"SUN",day:"Aug 19",c:"Meditation Day (Active Recovery)",ex:[
+{n:"30 min light jog or brisk walk",s:""},{n:"20 min full body stretching",s:""},{n:"Foam roll shoulders, back, legs",s:""}]}
+]},
+{n:"WEEK 3 — INTENSITY PEAK",i:"⚡",d:[
+{n:"MON",day:"Aug 20",c:"SUPERSET Push #5",ex:[
+{n:"Bench Press 4×8 + Incline DB Press 4×10",s:"SUPERSET"},
+{n:"OHP 4×10 + Lateral Raises 4×15",s:"SUPERSET"},
+{n:"Tricep Dips 4×12 + Cable Pushdowns 4×15",s:"SUPERSET"},
+{n:"Arnold Press 3×12 + Pec Deck 3×15",s:"SUPERSET"},
+{n:"FINISHER: Push-ups to failure",s:"4 sets"}]},
+{n:"TUE",day:"Aug 21",c:"SUPERSET Pull #5",ex:[
+{n:"Pull-Ups 4×8 + Barbell Rows 4×10",s:"SUPERSET"},
+{n:"Face Pulls 4×15 + Cable Rows 4×12",s:"SUPERSET"},
+{n:"DB Curls 4×12 + Hammer Curls 4×12",s:"SUPERSET"},
+{n:"Concentration Curls 3×12 + Reverse Flyes 3×15",s:"SUPERSET"},
+{n:"FINISHER: Chin-ups to failure",s:"4 sets"}]},
+{n:"WED",day:"Aug 22",c:"SUPERSET Legs #5",ex:[
+{n:"Squats 4×8 + RDLs 4×10",s:"SUPERSET"},
+{n:"Lunges 3×12 + Leg Press 3×12",s:"SUPERSET"},
+{n:"Bulgarian Split 3×10 + Calf Raises 4×20",s:"SUPERSET"},
+{n:"Hanging Leg Raises 4×15 + Cable Crunches 4×20",s:"SUPERSET"},
+{n:"FINISHER: Burpees 3×15 + Plank 3×60s",s:""}]},
+{n:"THU",day:"Aug 23",c:"SUPERSET Push #6 (+2.5kg)",ex:[
+{n:"Bench Press 4×8 + Incline DB Press 4×10",s:"SUPERSET"},
+{n:"OHP 4×10 + Lateral Raises 4×15",s:"SUPERSET"},
+{n:"Tricep Dips 4×12 + Cable Pushdowns 4×15",s:"SUPERSET"},
+{n:"Arnold Press 3×12 + Pec Deck 3×15",s:"SUPERSET"},
+{n:"FINISHER: Push-ups to failure",s:"4 sets"}]},
+{n:"FRI",day:"Aug 24",c:"SUPERSET Pull #6 (+2.5kg)",ex:[
+{n:"Pull-Ups 4×8 + Barbell Rows 4×10",s:"SUPERSET"},
+{n:"Face Pulls 4×15 + Cable Rows 4×12",s:"SUPERSET"},
+{n:"DB Curls 4×12 + Hammer Curls 4×12",s:"SUPERSET"},
+{n:"Concentration Curls 3×12 + Reverse Flyes 3×15",s:"SUPERSET"},
+{n:"FINISHER: Chin-ups to failure",s:"4 sets"}]},
+{n:"SAT",day:"Aug 25",c:"CRIMSON CORRIDOR — HARDEST DAY",ex:[
+{n:"Squats",s:"5×8"},{n:"Deadlifts",s:"5×5"},{n:"Bench Press",s:"5×5"},
+{n:"Pull-Ups",s:"5×max"},{n:"OHP",s:"4×10"},{n:"Burpees",s:"5×20"},
+{n:"Sprint Intervals",s:"10×30s"},{n:"Hanging Leg Raises",s:"4×20"},{n:"Plank",s:"3×90s"}]},
+{n:"SUN",day:"Aug 26",c:"Meditation Day (Active Recovery)",ex:[
+{n:"30 min light jog or brisk walk",s:""},{n:"20 min full body stretching",s:""},{n:"Foam roll shoulders, back, legs",s:""}]}
+]},
+{n:"WEEK 4 — PEAK WEEK",i:"💀",d:[
+{n:"MON",day:"Aug 27",c:"HEAVY Push #7",ex:[
+{n:"Bench Press (HEAVY)",s:"5×5"},{n:"Incline DB Press",s:"4×8"},
+{n:"OHP (HEAVY)",s:"5×5"},{n:"Lateral Raises",s:"5×15"},
+{n:"Tricep Dips",s:"4×max"},{n:"Cable Pushdowns",s:"4×15"}]},
+{n:"TUE",day:"Aug 28",c:"HEAVY Pull #7",ex:[
+{n:"Weighted Pull-Ups (HEAVY)",s:"5×5"},{n:"Barbell Rows (HEAVY)",s:"5×5"},
+{n:"Face Pulls",s:"4×15"},{n:"DB Curls",s:"4×10"},{n:"Hammer Curls",s:"4×12"}]},
+{n:"WED",day:"Aug 29",c:"HEAVY Legs #7",ex:[
+{n:"Squats (HEAVY)",s:"5×5"},{n:"Deadlifts (HEAVY)",s:"5×5"},
+{n:"Bulgarian Split Squats",s:"3×10"},{n:"Calf Raises",s:"5×20"},
+{n:"Hanging Leg Raises",s:"5×20"},{n:"Cable Crunches",s:"5×20"}]},
+{n:"THU",day:"Aug 30",c:"HEAVY Push #8 (Beat Monday!)",ex:[
+{n:"Bench Press (HEAVY)",s:"5×5"},{n:"Incline DB Press",s:"4×8"},
+{n:"OHP (HEAVY)",s:"5×5"},{n:"Lateral Raises",s:"5×15"},
+{n:"Tricep Dips",s:"4×max"},{n:"Cable Pushdowns",s:"4×15"}]},
+{n:"FRI",day:"Aug 31",c:"HEAVY Pull #8 (Beat Tuesday!)",ex:[
+{n:"Weighted Pull-Ups (HEAVY)",s:"5×5"},{n:"Barbell Rows (HEAVY)",s:"5×5"},
+{n:"Face Pulls",s:"4×15"},{n:"DB Curls",s:"4×10"},{n:"Hammer Curls",s:"4×12"}]},
+{n:"SAT",day:"Sept 1",c:"FINAL BOSS DAY 🏆",ex:[
+{n:"Bench Press (1×MAX TEST)",s:"1RM"},{n:"Squat (1×MAX TEST)",s:"1RM"},
+{n:"Deadlift (1×MAX TEST)",s:"1RM"},{n:"Pull-Ups",s:"3×max"},
+{n:"OHP",s:"3×10"},{n:"Full Body Circuit ×3",s:"3 rounds"}]},
+{n:"SUN",day:"Sept 2",c:"Last Full Rest Day",ex:[
+{n:"30 min light jog or brisk walk",s:""},{n:"20 min full body stretching",s:""},{n:"Foam roll shoulders, back, legs",s:""}]}
+]},
+{n:"PEAKING — FINAL 5 DAYS",i:"🏆",d:[
+{n:"WED",day:"Sept 3",c:"PUMP SESSION #1",ex:[
+{n:"Incline DB Press",s:"3×15"},{n:"Lateral Raises",s:"4×20"},
+{n:"Cable Curls",s:"3×15"},{n:"Tricep Pushdowns",s:"3×15"},
+{n:"Face Pulls",s:"3×20"},{n:"Cable Crunches",s:"4×20"}]},
+{n:"THU",day:"Sept 4",c:"PUMP SESSION #2",ex:[
+{n:"Pull-Ups",s:"3×max"},{n:"DB Rows",s:"3×15"},
+{n:"Lateral Raises",s:"4×20"},{n:"Hammer Curls",s:"3×15"},
+{n:"Hanging Leg Raises",s:"4×20"},{n:"Plank",s:"3×60s"}]},
+{n:"FRI",day:"Sept 5",c:"LIGHT FULL BODY",ex:[
+{n:"Bench Press (light)",s:"2×12"},{n:"Squats (light)",s:"2×12"},
+{n:"OHP (light)",s:"2×12"},{n:"Pull-Ups",s:"2×max"},
+{n:"Lateral Raises",s:"3×20"},{n:"Curls",s:"3×15"}]},
+{n:"SAT",day:"Sept 6",c:"PRE-SHOW DAY",ex:[
+{n:"30 min walk, full body stretch",s:""},{n:"LOW CARB diet",s:""},
+{n:"DRINK 4-5 LITERS WATER",s:""},{n:"NO SODIUM — plain lean protein + veggies",s:""}]},
+{n:"SUN",day:"Sept 7",c:"SHOW DAY 🏆 YOU ARE JACKED",ex:[
+{n:"Morning pump: 2×20 push-ups",s:""},{n:"2×20 lateral raises (light)",s:""},
+{n:"2×20 curls (light)",s:""},{n:"2×20 leg raises",s:""},
+{n:"DRINK 1L water, stop 2hrs before",s:""},{n:"🏆 YOU ARE JACKED. SHOW TIME.",s:""}]}
+]}
+]};function render(){
+  const c=document.getElementById('plan'); let h='';
+  P.weeks.forEach((w,wi)=>{
+    const wid='w'+wi;
+    h+=`<div class="week fi" style="animation-delay:${wi*0.08}s">
+      <div class="week-tab ${wi===0?'open':''}" onclick="togW('${wid}')">
+        <span class="wi">${w.i}</span><h3>${w.n}</h3><span class="wt">▼</span>
+      </div>
+      <div class="week-body ${wi===0?'open':''}" id="${wid}">`;
+    w.d.forEach((dy,di)=>{
+      const dk=wi+'-'+di; const dd=st[dk]===true;
+      h+=`<div class="day fi ${dd?'is-done':''}">
+        <div class="day-head">
+          <div class="cb ${dd?'checked':''}" onclick="togD('${dk}',this)"><i>✓</i></div>
+          <div class="di">
+            <div class="dn">${dy.n}</div>
+            <div class="dc">${dy.c}</div>
+            <div class="dd">${dy.day}</div>
+          </div>
+          <span class="badge ${dd?'done':'pending'}">${dd?'✓ DONE':'PENDING'}</span>
+        </div>
+        <div class="ex-list">`;
+      dy.ex.forEach((ex,ei)=>{
+        const ek=wi+'-'+di+'-'+ei; const ed=st[ek]===true;
+        h+=`<div class="ex ${ed?'done':''}">
+          <div class="ex-c ${ed?'checked':''}" onclick="togE('${ek}',this)">${ed?'✓':''}</div>
+          <span class="ex-n">${ex.n}</span>
+          ${ex.s?`<span class="ex-s">${ex.s}</span>`:''}
+        </div>`;
+      });
+      h+=`</div></div>`;
+    });
+    h+=`</div></div>`;
+  });
+  c.innerHTML=h;
+}
+
+function togW(id){
+  const b=document.getElementById(id); const hr=b.previousElementSibling;
+  b.classList.toggle('open'); hr.classList.toggle('open');
+}
+
+function togD(key,el){
+  st[key]=!st[key]; save(st); el.classList.toggle('checked');
+  const card=el.closest('.day'); const badge=card.querySelector('.badge');
+  card.classList.toggle('is-done',st[key]);
+  badge.textContent=st[key]?'✓ DONE':'PENDING';
+  badge.className='badge '+(st[key]?'done':'pending');
+  card.querySelectorAll('.ex').forEach(e=>{
+    const ck=e.querySelector('.ex-c');
+    if(st[key]){ ck.classList.add('checked'); ck.textContent='✓'; e.classList.add('done'); }
+    else { ck.classList.remove('checked'); ck.textContent=''; e.classList.remove('done'); }
+  });
+  upd();
+}
+
+function togE(key,el){
+  st[key]=!st[key]; save(st); el.classList.toggle('checked');
+  el.textContent=st[key]?'✓':''; el.closest('.ex').classList.toggle('done',st[key]);
+  upd();
+}
+
+function upd(){
+  let tot=0,done=0;
+  P.weeks.forEach((w,wi)=>w.d.forEach((d,di)=>{ tot++; if(st[wi+'-'+di]===true) done++; }));
+  const pct=Math.round((done/tot)*100);
+  document.getElementById('dDone').textContent=done;
+  document.getElementById('dLeft').textContent=tot-done;
+  document.getElementById('pPct').textContent=pct+'%';
+  document.getElementById('pFill').style.width=pct+'%';
+}
+
+function resetAll(){
+  if(confirm('Reset ALL progress? This cannot be undone.')){ st={}; save(st); render(); upd(); }
+}
+
+render(); upd();
+</script>
+</body>
+</html>
